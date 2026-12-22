@@ -17,8 +17,8 @@ O Google Play aceitou a build 2 no teste fechado Alpha. O SHA-1 do certificado d
 | Permissões | Internet, estado da rede, câmera, ID de publicidade (AdMob) | ✅ |
 | AdMob | ID do app no manifesto; banner "Barra inferior" | ✅ |
 | Deep link | `app.saveeasy://login-callback` | ✅ |
-| Política de privacidade (URL pública) | https://vihangel.github.io/saveasy/privacidade.html | ✅ |
-| Exclusão de conta (URL pública) | https://vihangel.github.io/saveasy/excluir-conta.html | ✅ |
+| Política de privacidade (URL pública) | https://www.vihangel.com.br/projetos/save-easy/politica-de-privacidade | ✅ |
+| Exclusão de conta (URL pública) | https://www.vihangel.com.br/projetos/save-easy/excluir-conta | ✅ |
 | App Bundle assinado | `build/app/outputs/bundle/release/app-release.aab` | ✅ aceito no teste fechado |
 
 ### Gerar uma nova versão

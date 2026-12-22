@@ -1,6 +1,6 @@
 /// Textos legais exibidos dentro do app.
 abstract final class LegalTexts {
-  static const privacyUrl = 'https://vihangel.github.io/saveasy/privacidade.html';
+  static const privacyUrl = 'https://www.vihangel.com.br/projetos/save-easy/politica-de-privacidade';
 
   static const terms = '''Ao criar uma conta no Save Easy você concorda com estes termos.
 
