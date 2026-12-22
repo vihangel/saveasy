@@ -31,7 +31,7 @@ O Google Play aceitou a build 2 no teste fechado Alpha. O SHA-1 do certificado d
 - A build 2 foi gerada com `--build-number=2`. Use um código superior no próximo envio.
 
 ## Antes de enviar (pendências)
-1. Confirmar os testadores e o canal de feedback da faixa Alpha.
+1. Acompanhar a revisão da faixa Alpha no Brasil, com a lista wbc testers. A declaração de segurança infantil foi enviada.
 2. Concluir o teste com pelo menos 12 participantes por 14 dias antes de solicitar produção.
 3. Remover a conta de teste e as contas demo do banco (pendência 5 do relatório) e mudar pagamentos para produção
    quando o gateway estiver pronto (enquanto isso o app mostra "ambiente de testes" no checkout).

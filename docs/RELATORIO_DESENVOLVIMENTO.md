@@ -7,12 +7,14 @@ Legenda: ✅ no Supabase · 🟡 ainda no mock local · ⏳ pendente
 
 ---
 
-## Lojas · 1.0.0 (2) · aguardando envio para revisão
+## Lojas · 1.0.0 (2) · teste fechado em análise no Google
 
-- **Google Play** — ficha pt-BR, categoria Social, e-mail de suporte e páginas públicas concluídos. O primeiro AAB falhou na validação da chave de upload. Localizamos o certificado correspondente, reconstruímos o AAB e confirmamos a aceitação da build 2 pelo console. Nenhuma redefinição foi solicitada.
-- **Teste fechado Alpha** — Brasil. Versão salva na visão geral de publicação. Confirmar a lista de testadores e o canal de feedback preexistentes antes de enviar. A faixa ainda não foi lançada. O painel exige ao menos 12 participantes por 14 dias.
-- **App Store Connect** — build 2 vinculada, três capturas por dispositivo (iPhone e iPad), URLs de suporte e privacidade e contato privado salvos. A validação deixou de indicar pendência de capturas após o reenvio de uma imagem. Faltam copyright, conta de revisão, direitos sobre conteúdo, classificação etária, privacidade (inclusive aviso de rastreamento no binário), preço e conformidade de exportação.
-- **Validação antes da produção** — capturas feitas com dados de demonstração no Flutter. Validar login, exclusão, denúncias e checkout em aparelhos reais. Verificar que a simulação de pagamento está desabilitada no servidor de produção e que contas de demonstração públicas não dão acesso a dados reais.
+- **Google Play** — 14 alterações enviadas. A análise automática inicial terminou e a visão geral confirmou que o Google está revisando as alterações. Faixa Alpha, Brasil, lista wbc testers. Isso ainda não libera a produção. Verificar adesões após aprovação e acompanhar o mínimo de 12 participantes por 14 dias.
+- **Segurança infantil** — [padrões e instruções de denúncia](https://vihangel.github.io/saveasy/seguranca-infantil.html) publicados e vinculados a suporte e privacidade. Declaração e contato salvos no Play após confirmação da NeuroCode.
+- **App Store Connect** — build 2 processada, três imagens para iPhone e três para iPad, URLs de suporte e privacidade, copyright 2026 NeuroCode, direitos sobre conteúdo de terceiros, preço gratuito, somente Brasil e classificação calculada +13. O público do Play foi configurado anteriormente como 18+. Reavaliar essa diferença antes do lançamento.
+- **Acesso da revisão** — conta exclusiva com perfil pessoal de demonstração em Cuiabá. Autenticação e leitura do perfil retornaram HTTP 200. Sessão de teste encerrada. Credenciais inseridas nos campos privados da Apple e excluídas dos arquivos temporários.
+- **Privacidade iOS** — rascunho de 12 categorias com finalidades e vínculo ao perfil. Rever o rascunho antes da publicação conforme a build escolhida. A build 2 inclui a declaração de rastreamento e inicializa AdMob. A análise do código não encontrou solicitação de autorização de rastreamento. Confirmar práticas dos SDKs e resolver a conformidade de exportação antes do envio.
+- **Pagamentos** — o Supabase retornou modo sandbox. A build 2 oferece confirmação simulada no checkout. Usar apenas no teste fechado. Validar configurações e restringir a simulação no servidor antes de expor a produção. Não foram alteradas as configurações de pagamento compartilhadas.
 
 ---
 
