@@ -7,11 +7,11 @@ Legenda: ✅ no Supabase · 🟡 ainda no mock local · ⏳ pendente
 
 ---
 
-## Lojas · 1.0.0 (2) · publicação pendente
+## Lojas · 1.0.0 (2) · aguardando envio para revisão
 
-- **Google Play** — ficha pt-BR pronta para revisão, com ícone, destaque e três capturas. Categoria Social salva. Painel com 10 de 11 tarefas. Falta o e-mail público de suporte, também necessário nas páginas de privacidade e exclusão.
-- **Teste fechado Alpha** — nome e notas salvos em rascunho. Biblioteca vazia. O Google recusou o AAB porque o certificado da chave de upload local difere do cadastrado. Os sete arquivos da pasta de keystores no Drive representam quatro certificados distintos. Nenhum corresponde à chave de upload exigida. Localizar a chave original ou concluir a redefinição antes de reenviar. Confirmar o código 2 no console. O teste ainda precisa de pelo menos 12 participantes inscritos por 14 dias para solicitar produção.
-- **App Store Connect** — cadastro iOS criado e textos da versão salvos. Build 2 processada e vinculada. URL da política salva, mas o contato da página ainda precisa ser atualizado. Três imagens por dispositivo na galeria de iPhone e iPad. A validação ainda indicou envio de imagens em andamento. Conferir o processamento e concluir suporte, contato e acesso para revisão, práticas de privacidade, classificação, direitos, conformidade de exportação, preço e disponibilidade. Verificar avisos de imagem de abertura e símbolos de depuração dos SDKs de anúncios.
+- **Google Play** — ficha pt-BR, categoria Social, e-mail de suporte e páginas públicas concluídos. O primeiro AAB falhou na validação da chave de upload. Localizamos o certificado correspondente, reconstruímos o AAB e confirmamos a aceitação da build 2 pelo console. Nenhuma redefinição foi solicitada.
+- **Teste fechado Alpha** — Brasil. Versão salva na visão geral de publicação. Confirmar a lista de testadores e o canal de feedback preexistentes antes de enviar. A faixa ainda não foi lançada. O painel exige ao menos 12 participantes por 14 dias.
+- **App Store Connect** — build 2 vinculada, três capturas por dispositivo (iPhone e iPad), URLs de suporte e privacidade e contato privado salvos. A validação deixou de indicar pendência de capturas após o reenvio de uma imagem. Faltam copyright, conta de revisão, direitos sobre conteúdo, classificação etária, privacidade (inclusive aviso de rastreamento no binário), preço e conformidade de exportação.
 - **Validação antes da produção** — capturas feitas com dados de demonstração no Flutter. Validar login, exclusão, denúncias e checkout em aparelhos reais. Verificar que a simulação de pagamento está desabilitada no servidor de produção e que contas de demonstração públicas não dão acesso a dados reais.
 
 ---

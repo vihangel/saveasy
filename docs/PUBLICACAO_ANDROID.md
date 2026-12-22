@@ -1,15 +1,8 @@
 # Publicação no Android (Google Play)
 
-## Bloqueio de envio da versão 1.0.0 (2)
+## Upload confirmado da versão 1.0.0 (2)
 
-O Play Console recusou o AAB assinado localmente. A assinatura válida no arquivo não garante que a chave seja a cadastrada no Google Play.
-
-| Certificado de upload | SHA-1 |
-| --- | --- |
-| Exigido pelo Google | `4F:24:BD:69:84:8D:A4:97:3F:93:76:DE:B1:57:CB:E5:22:97:40:B4` |
-| Local | `DB:97:FE:A9:50:D9:A6:65:12:F0:B9:83:83:70:FC:91:1E:5C:39:C2` |
-
-Antes de reenviar, usar a chave original ou aguardar a aprovação da redefinição da chave de upload. Conferir o AAB com `keytool -J-Duser.language=en -printcert -jarfile build/app/outputs/bundle/release/app-release.aab`. Nunca enviar o arquivo JKS ou suas senhas ao console.
+O Google Play aceitou a build 2 no teste fechado Alpha. O SHA-1 do certificado de upload é `4F:24:BD:69:84:8D:A4:97:3F:93:76:DE:B1:57:CB:E5:22:97:40:B4`. Conferir com `keytool -J-Duser.language=en -printcert -jarfile build/app/outputs/bundle/release/app-release.aab`. O backup antigo com prefixo DB:97 não corresponde à chave cadastrada. Não foi necessário redefinir a chave.
 
 ## O que já está pronto no projeto
 
@@ -19,31 +12,27 @@ Antes de reenviar, usar a chave original ou aguardar a aprovação da redefiniç
 | Nome exibido | "Save Easy" (`AndroidManifest.xml`) | ✅ |
 | Ícone (normal e adaptativo) | `assets/icon/` → gerado com `fvm dart run flutter_launcher_icons` | ✅ |
 | Versão | `pubspec.yaml` → `version: 1.0.0+1` (nome+código) | ✅ |
-| Assinatura de release | chave de upload em `~/.saveeasy-keys/saveeasy-upload.jks`, senhas em `android/key.properties` (fora do git) | ⚠️ divergente |
+| Assinatura de release | chave configurada em `android/key.properties` (fora do git) | ✅ |
 | R8 (minificação e encolher recursos) | `isMinifyEnabled`/`isShrinkResources` + `proguard-rules.pro` | ✅ |
 | Permissões | Internet, estado da rede, câmera, ID de publicidade (AdMob) | ✅ |
 | AdMob | ID do app no manifesto; banner "Barra inferior" | ✅ |
 | Deep link | `app.saveeasy://login-callback` | ✅ |
-| Política de privacidade (URL pública) | https://vihangel.github.io/saveasy/privacidade.html | ✅ (falta o e-mail de contato) |
-| Exclusão de conta (URL pública) | https://vihangel.github.io/saveasy/excluir-conta.html | ✅ (falta o e-mail de contato) |
-| App Bundle assinado | `build/app/outputs/bundle/release/app-release.aab` | ⚠️ recusado |
+| Política de privacidade (URL pública) | https://vihangel.github.io/saveasy/privacidade.html | ✅ |
+| Exclusão de conta (URL pública) | https://vihangel.github.io/saveasy/excluir-conta.html | ✅ |
+| App Bundle assinado | `build/app/outputs/bundle/release/app-release.aab` | ✅ aceito no teste fechado |
 
 ### Gerar uma nova versão
-1. Subir a versão em `pubspec.yaml` (ex.: `1.0.1+2`; o número depois do `+` sempre aumenta).
+1. Subir a versão em `pubspec.yaml` (ex.: `1.0.1+3`; o número depois do `+` sempre aumenta).
 2. `fvm flutter build appbundle --release`
 3. Enviar `build/app/outputs/bundle/release/app-release.aab` no Play Console.
 
 ### ⚠️ Chave de upload (guarde com cuidado)
-- Arquivo: `~/.saveeasy-keys/saveeasy-upload.jks` · alias `upload`.
-- Senhas: `android/key.properties` (cópia em `~/.saveeasy-keys/key.properties.backup`).
-- **Faça backup dos dois arquivos** (ex.: gerenciador de senhas + armazenamento seguro). Nunca coloque no git.
-- Com a **Assinatura de apps do Google Play** ativada (padrão), se perder a chave de upload dá para pedir
-  a troca ao suporte do Google; a chave final do app fica com o Google.
+- O arquivo local `android/key.properties` aponta para a chave validada. Manter o backup correto fora do repositório e não enviar o JKS ou senhas ao console.
+- A build 2 foi gerada com `--build-number=2`. Use um código superior no próximo envio.
 
 ## Antes de enviar (pendências)
-1. **E-mail de contato** nas páginas `web/privacidade.html` e `web/excluir-conta.html` (trocar o texto entre colchetes).
-2. **Conta de desenvolvedor Google Play** (US$ 25, uma vez). Contas pessoais novas precisam de **teste fechado
-   com 12 testadores por 14 dias** antes de liberar a produção; contas de organização (CNPJ + D-U-N-S) não.
+1. Confirmar os testadores e o canal de feedback da faixa Alpha.
+2. Concluir o teste com pelo menos 12 participantes por 14 dias antes de solicitar produção.
 3. Remover a conta de teste e as contas demo do banco (pendência 5 do relatório) e mudar pagamentos para produção
    quando o gateway estiver pronto (enquanto isso o app mostra "ambiente de testes" no checkout).
 4. **Moedas são bem digital:** na Play, a venda de moedas dentro do app precisa usar o **Google Play Billing**.
