@@ -7,6 +7,18 @@ Legenda: ✅ no Supabase · 🟡 ainda no mock local · ⏳ pendente
 
 ---
 
+## iOS 1.0.0 (4) · IPA local, sem envio
+
+A build 3 não deve ser enviada. O Xcode compilou o pacote com `PERMISSION_APP_TRACKING_TRANSPARENCY=0`. O teste em Dart anterior simulava o plugin e não detectava essa ausência no executável. O manifesto SwiftPM reconheceu a chave com `PERMISSION_HANDLER_INFO_PLIST`, mas a primeira recompilação do Xcode ainda omitiu o vínculo. A versão final chama o AppTrackingTransparency diretamente em Swift, usando o canal `br.com.saveeasy.app/tracking`.
+
+- **Build reproduzível** — `tool/build_ios.sh 4` exporta o caminho absoluto do plist, compila e verifica a IPA sem upload. Para validar separadamente, use `tool/check_ios.sh build/ios/ipa/saveeasy2026.ipa 4`. O script confere assinatura, identificador, número, descrições e referência ao ATTrackingManager. SHA-256 da IPA validada localmente neste ciclo: `69df8d09e036d5a3ca082cdcb2b5aac58e13156d7713b486756cd8bfc6abf159`.
+- **Anúncios** — a barra solicita autorização com o app ativo. No iOS, só carrega o Google após autorização e liberação do UMP. Recusa ou revogação desabilita o banner do Google e mantém as campanhas diretas. Android também consulta UMP nas próximas compilações. A versão Alpha já enviada permanece igual.
+- **Simulação iOS** — compras, inscrições, campanhas e doações mostram cálculos locais. Não há aprovação simulada no servidor, criação de pedido, repasse nem conversão de moedas pelo fundo no iOS. As demais plataformas continuam no sandbox anterior. Para venda futura, separar entrega física, recursos digitais e arrecadação conforme as [diretrizes da Apple](https://developer.apple.com/app-store/review/guidelines/#payments).
+- **Validação** — análise estática limpa e 71 testes aprovados, incluindo recusa, consentimento, revogação e bloqueio de checkout. Sem iPhone físico conectado. Validar em aparelho com anúncios de teste e conta autorizada, conferir a recusa com as campanhas locais e revogar em Ajustes antes de retornar ao app. O Xcode ainda alerta sobre a imagem de inicialização padrão.
+- **Antes de enviar** — conferir rótulo de privacidade e política com os [dados do AdMob](https://developers.google.com/admob/ios/privacy/data-disclosure), completar a conformidade de exportação da build selecionada e descrever a simulação nas notas da revisão. A build 3 e a nova IPA não foram enviadas.
+
+---
+
 ## Lojas · 1.0.0 (2) · teste fechado em análise no Google
 
 - **Google Play** — 14 alterações enviadas. A análise automática inicial terminou e a visão geral confirmou que o Google está revisando as alterações. Faixa Alpha, Brasil, lista wbc testers. Isso ainda não libera a produção. Verificar adesões após aprovação e acompanhar o mínimo de 12 participantes por 14 dias.

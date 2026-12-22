@@ -91,6 +91,6 @@
 		</dict>
 	</array>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>Usamos isso para mostrar anúncios mais relevantes. Você pode recusar.</string>
+	<string>Com sua autorização, o Google poderá usar o identificador do dispositivo para personalizar anúncios e medir resultados em apps e sites de outras empresas. Você pode recusar e continuar usando o Save Easy.</string>
 </dict>
 </plist>

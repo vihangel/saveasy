@@ -23,7 +23,7 @@ class AdBar extends StatefulWidget {
   State<AdBar> createState() => _AdBarState();
 }
 
-class _AdBarState extends State<AdBar> {
+class _AdBarState extends State<AdBar> with WidgetsBindingObserver {
   static bool _dismissed = false;
   AdCampaign? _ad;
   bool _loaded = false;
@@ -35,12 +35,22 @@ class _AdBarState extends State<AdBar> {
   void initState() {
     super.initState();
     if (_dismissed) return;
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(AdMob.initialize());
+    });
     _load();
     _rotate = Timer.periodic(const Duration(seconds: 45), (_) => _load());
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(AdMob.initialize());
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _rotate?.cancel();
     super.dispose();
   }
@@ -77,14 +87,18 @@ class _AdBarState extends State<AdBar> {
     final ad = _ad;
     final user = context.select((SessionCubit c) => c.state.userOrNull);
     final canAdvertise = user != null && user.accountType != AccountType.personal;
-    // Sem campanha local no celular: anúncio do AdMob como reserva.
-    if (ad == null && AdMob.enabled) {
-      return const Padding(
-        padding: EdgeInsets.only(bottom: 30),
-        child: Center(child: AdMobBanner()),
+    if (ad == null) {
+      return ValueListenableBuilder<bool>(
+        valueListenable: AdMob.enabled,
+        builder: (_, enabled, _) {
+          if (!enabled && !canAdvertise) return const SizedBox.shrink();
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 30),
+            child: enabled ? const Center(child: AdMobBanner()) : _content(null),
+          );
+        },
       );
     }
-    if (ad == null && !canAdvertise) return const SizedBox.shrink();
     // Espaço embaixo para o botão "+" do menu não cobrir o anúncio.
     return Padding(padding: const EdgeInsets.only(bottom: 30), child: _content(ad));
   }

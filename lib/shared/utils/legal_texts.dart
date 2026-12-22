@@ -11,10 +11,10 @@ O Save Easy conecta pessoas, comunidades e empresas para doações, eventos e a�
 Você é responsável pelo que publica (textos, fotos, comentários e mensagens). Não é permitido conteúdo falso, ofensivo, discriminatório, violento, sexual ou que viole direitos de terceiros. Conteúdos denunciados podem ser removidos e contas podem ser suspensas.
 
 3. Doações e pagamentos
-Doações e compras são feitas por Pix ou cartão, por meio de parceiros de pagamento. As campanhas são de responsabilidade de quem as publica; contas verificadas passam por análise de documentos antes de receber repasses.
+Nesta versão, pagamentos são simulados. Não há cobrança, entrega de produtos ou repasse de dinheiro. As campanhas são de responsabilidade de quem as publica.
 
 4. Moedas e recompensas
-Moedas, XP, selos e títulos não têm valor fora do app e não podem ser trocados por dinheiro, exceto quando doados ao fundo de doações conforme as regras exibidas no app.
+Moedas, XP, selos e títulos não têm valor fora do app e não podem ser trocados por dinheiro.
 
 5. Privacidade
 Tratamos seus dados conforme a Política de Privacidade, disponível em Configurações.

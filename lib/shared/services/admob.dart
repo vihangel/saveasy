@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -7,7 +10,11 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 /// os reais em desenvolvimento viola as políticas do AdMob).
 abstract final class AdMob {
   /// Ligado só depois de [initialize] (testes e web ficam sem AdMob).
-  static bool enabled = false;
+  static final enabled = ValueNotifier(false);
+  static final privacyOptions = ValueNotifier(false);
+  static Future<void>? _pending;
+  static bool _started = false;
+  static bool _consentChecked = false;
 
   static bool get supported =>
       !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
@@ -19,13 +26,55 @@ abstract final class AdMob {
     _ => kDebugMode ? 'ca-app-pub-3940256099942544/6300978111' : 'ca-app-pub-8949237085831318/9413150610',
   };
 
-  static Future<void> initialize() async {
-    if (!supported) return;
+  static Future<void> initialize() => _pending ??= _initialize().whenComplete(() => _pending = null);
+
+  static Future<void> _initialize() async {
+    if (!supported || WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) return;
     try {
-      await MobileAds.instance.initialize();
-      enabled = true;
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
+        const tracking = MethodChannel('br.com.saveeasy.app/tracking');
+        if (await tracking.invokeMethod<bool>('authorize') != true) {
+          enabled.value = false;
+          return;
+        }
+      }
+      final info = ConsentInformation.instance;
+      if (!_consentChecked) {
+        final update = Completer<bool>();
+        info.requestConsentInfoUpdate(
+          ConsentRequestParameters(),
+          () => update.complete(true),
+          (_) => update.complete(false),
+        );
+        if (!await update.future.timeout(const Duration(seconds: 15), onTimeout: () => false)) return;
+        var failed = false;
+        await ConsentForm.loadAndShowConsentFormIfRequired((error) => failed = error != null);
+        privacyOptions.value =
+            await info.getPrivacyOptionsRequirementStatus() == PrivacyOptionsRequirementStatus.required;
+        if (failed) return;
+        _consentChecked = true;
+      }
+      if (!await info.canRequestAds()) {
+        enabled.value = false;
+        return;
+      }
+      if (!_started) {
+        await MobileAds.instance.initialize();
+        _started = true;
+      }
+      enabled.value = true;
     } catch (_) {
-      // Sem AdMob o app segue normal.
+      enabled.value = false;
+    }
+  }
+
+  static Future<void> editPrivacy() async {
+    enabled.value = false;
+    try {
+      await ConsentForm.showPrivacyOptionsForm((_) {});
+      await initialize();
+    } catch (_) {
+      enabled.value = false;
     }
   }
 }

@@ -36,6 +36,9 @@ class _AdsPageState extends State<AdsPage> {
   }
 
   Future<void> _pay(AdCampaign c) async {
+    if (previewPayments) {
+      return showPaymentPreview(context, 'Campanha', c.price, 'O anúncio não será ativado.');
+    }
     final user = await showCheckout(context, PaymentIntent.adCampaign(campaignId: c.id));
     if (user == null || !mounted) return;
     _reload();
@@ -126,7 +129,10 @@ class _AdsPageState extends State<AdsPage> {
                             spacing: 8,
                             children: [
                               if (c.status == AdStatus.pendingPayment) ...[
-                                FilledButton(onPressed: () => _pay(c), child: const Text('Pagar')),
+                                FilledButton(
+                                  onPressed: () => _pay(c),
+                                  child: Text(previewPayments ? 'Simular' : 'Pagar'),
+                                ),
                                 TextButton(
                                   onPressed: () => _run(() => _repo.delete(c.id), 'Campanha removida.'),
                                   child: const Text('Excluir'),

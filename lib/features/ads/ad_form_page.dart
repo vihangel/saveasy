@@ -69,6 +69,16 @@ class _AdFormPageState extends State<AdFormPage> {
     }
     if (_title.text.trim().length < 3) return context.showMessage('Escreva um título (3 a 60 letras).', error: true);
     if (Validators.optionalUrl(_link.text) != null) return context.showMessage('O link é inválido.', error: true);
+    if (previewPayments) {
+      final quote = _quote;
+      if (quote == null) return;
+      return showPaymentPreview(
+        context,
+        'Orçamento da campanha',
+        quote.price,
+        'Esta simulação não cria nem ativa anúncios.',
+      );
+    }
     setState(() => _saving = true);
     try {
       final campaign = await _ads.create(
@@ -247,17 +257,22 @@ class _AdFormPageState extends State<AdFormPage> {
                   ),
           ),
           // Aviso ANTES do pagamento (antes ficava em letra miúda abaixo do botão).
-          const VerificationBanner(
-            margin: EdgeInsets.only(top: 20),
-            message:
-                'Contas não verificadas passam por análise (até 24 h) antes de o anúncio ir ao ar. '
-                'Com a conta verificada, ele entra no ar logo após o pagamento.',
-          ),
+          if (!previewPayments)
+            const VerificationBanner(
+              margin: EdgeInsets.only(top: 20),
+              message:
+                  'Contas não verificadas passam por análise (até 24 h) antes de o anúncio ir ao ar. '
+                  'Com a conta verificada, ele entra no ar logo após o pagamento.',
+            ),
           const SizedBox(height: 20),
           PrimaryButton(
-            label: quote == null ? 'Continuar' : 'Pagar ${Formatters.currency(quote.price)}',
+            label: previewPayments
+                ? 'Simular campanha'
+                : quote == null
+                ? 'Continuar'
+                : 'Pagar ${Formatters.currency(quote.price)}',
             loading: _saving,
-            onPressed: _submit,
+            onPressed: previewPayments && quote == null ? null : _submit,
           ),
         ],
       ),

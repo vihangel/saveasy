@@ -190,7 +190,7 @@ class _ProductPageState extends State<ProductPage> {
   late Future<ProductDetail> _detail = context.read<StoreRepository>().detail(widget.productId);
 
   Future<void> _buy(Product product) async {
-    final address = context.currentUser.address;
+    final address = previewPayments ? null : context.currentUser.address;
     final order = await showDialog<(int, String)>(
       context: context,
       builder: (_) => _OrderDialog(
@@ -202,6 +202,14 @@ class _ProductPageState extends State<ProductPage> {
       ),
     );
     if (order == null || !mounted) return;
+    if (previewPayments) {
+      return showPaymentPreview(
+        context,
+        product.name,
+        product.price * order.$1,
+        'Nenhum pedido será enviado. O estoque e seu saldo permanecem iguais.',
+      );
+    }
     final user = await showCheckout(
       context,
       PaymentIntent.order(productId: product.id, quantity: order.$1, shippingAddress: order.$2),
@@ -271,8 +279,10 @@ class _ProductPageState extends State<ProductPage> {
                         style: TextStyle(color: soldOut ? AppColors.danger : AppColors.textMuted, fontSize: 12),
                       ),
                     const SizedBox(height: 4),
-                    const Text(
-                      'Comprando você ganha +20 moedas e +30 XP',
+                    Text(
+                      previewPayments
+                          ? 'Consulte o valor sem fazer um pedido.'
+                          : 'Comprando você ganha +20 moedas e +30 XP',
                       style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                     ),
                     const SizedBox(height: 24),
@@ -284,7 +294,11 @@ class _ProductPageState extends State<ProductPage> {
                       )
                     else
                       PrimaryButton(
-                        label: soldOut ? 'Esgotado' : 'Comprar',
+                        label: soldOut
+                            ? 'Esgotado'
+                            : previewPayments
+                            ? 'Simular compra'
+                            : 'Comprar',
                         icon: Icons.shopping_bag_outlined,
                         onPressed: soldOut ? null : () => _buy(product),
                       ),
@@ -344,7 +358,7 @@ class _OrderDialogState extends State<_OrderDialog> {
   Widget build(BuildContext context) {
     final max = (widget.product.stock ?? 20).clamp(1, 20);
     return AlertDialog(
-      title: const Text('Finalizar compra'),
+      title: Text(previewPayments ? 'Simular compra' : 'Finalizar compra'),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -365,12 +379,14 @@ class _OrderDialogState extends State<_OrderDialog> {
                 ),
               ],
             ),
-            TextField(
-              controller: _address,
-              minLines: 2,
-              maxLines: 3,
-              decoration: const InputDecoration(hintText: 'Endereço de entrega (ou "retirar no local")'),
-            ),
+            if (!previewPayments)
+              TextField(
+                onChanged: (_) => setState(() {}),
+                controller: _address,
+                minLines: 2,
+                maxLines: 3,
+                decoration: const InputDecoration(hintText: 'Endereço de entrega (ou "retirar no local")'),
+              ),
             const SizedBox(height: 12),
             Text(
               'Total: ${Formatters.currency(widget.product.price * _quantity)}',
@@ -382,10 +398,10 @@ class _OrderDialogState extends State<_OrderDialog> {
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
         FilledButton(
-          onPressed: _address.text.trim().isEmpty
+          onPressed: !previewPayments && _address.text.trim().isEmpty
               ? null
               : () => Navigator.pop(context, (_quantity, _address.text.trim())),
-          child: const Text('Ir para o pagamento'),
+          child: Text(previewPayments ? 'Ver simulação' : 'Ir para o pagamento'),
         ),
       ],
     );

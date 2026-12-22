@@ -131,15 +131,16 @@ class _AmountFormState extends State<_AmountForm> {
         const SizedBox(height: 16),
         if (post.targetAmount != null) DonationProgress(post: post),
         const SizedBox(height: 24),
-        SegmentedButton<DonateMode>(
-          segments: const [
-            ButtonSegment(value: DonateMode.money, label: Text('Pix'), icon: Icon(Icons.pix_rounded)),
-            ButtonSegment(value: DonateMode.coins, label: Text('Moedas'), icon: Icon(Icons.monetization_on_rounded)),
-          ],
-          selected: {state.mode},
-          showSelectedIcon: false,
-          onSelectionChanged: (s) => cubit.setMode(s.first),
-        ),
+        if (!previewPayments)
+          SegmentedButton<DonateMode>(
+            segments: const [
+              ButtonSegment(value: DonateMode.money, label: Text('Pix'), icon: Icon(Icons.pix_rounded)),
+              ButtonSegment(value: DonateMode.coins, label: Text('Moedas'), icon: Icon(Icons.monetization_on_rounded)),
+            ],
+            selected: {state.mode},
+            showSelectedIcon: false,
+            onSelectionChanged: (s) => cubit.setMode(s.first),
+          ),
         const SizedBox(height: 20),
         if (state.mode == DonateMode.money) ...[
           Text('Quanto você quer doar?', style: context.text.titleMedium),
@@ -178,16 +179,31 @@ class _AmountFormState extends State<_AmountForm> {
             ],
           ),
           const SizedBox(height: 16),
-          _Info(
-            text:
-                'Doações a partir de R\$ 5 dão +${post.rewardCoins} moedas e +${post.rewardXp} XP '
-                '(uma vez por dia por campanha).',
-          ),
+          if (previewPayments)
+            const Text('Simule um valor sem transferir dinheiro ou receber recompensas.')
+          else
+            _Info(
+              text:
+                  'Doações a partir de R\$ 5 dão +${post.rewardCoins} moedas e +${post.rewardXp} XP '
+                  '(uma vez por dia por campanha).',
+            ),
           const SizedBox(height: 28),
           PrimaryButton(
-            label: state.amount > 0 ? 'Doar ${Formatters.currency(state.amount)}' : 'Doar',
+            label: previewPayments
+                ? 'Simular doação'
+                : state.amount > 0
+                ? 'Doar ${Formatters.currency(state.amount)}'
+                : 'Doar',
             onPressed: state.amount >= 1
                 ? () async {
+                    if (previewPayments) {
+                      return showPaymentPreview(
+                        context,
+                        'Doação',
+                        state.amount,
+                        'A campanha não receberá dinheiro e seu saldo não será alterado.',
+                      );
+                    }
                     final user = await showCheckout(context, cubit.intent);
                     if (user != null) await cubit.paid(user);
                   }

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
+import '../../shared/services/admob.dart';
 import '../../app/theme.dart';
 import '../../shared/data/repositories/repositories.dart';
 import '../../shared/notifiers/session_cubit.dart';
@@ -130,6 +131,16 @@ class SettingsPage extends StatelessWidget {
               onTap: () => context.push(AppRoutes.admin),
             ),
           const _Section('Sobre'),
+          ValueListenableBuilder<bool>(
+            valueListenable: AdMob.privacyOptions,
+            builder: (_, required, _) => required
+                ? const ListTile(
+                    leading: Icon(Icons.tune_rounded),
+                    title: Text('Privacidade dos anúncios'),
+                    onTap: AdMob.editPrivacy,
+                  )
+                : const SizedBox.shrink(),
+          ),
           ListTile(
             leading: const Icon(Icons.account_balance_rounded),
             title: const Text('Transparência'),

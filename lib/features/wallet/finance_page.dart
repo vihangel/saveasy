@@ -100,7 +100,10 @@ class _FinancePageState extends State<FinancePage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Disponível para repasse', style: TextStyle(color: Colors.white70)),
+                    Text(
+                      previewPayments ? 'Saldo simulado' : 'Disponível para repasse',
+                      style: TextStyle(color: Colors.white70),
+                    ),
                     Text(
                       Formatters.currency(s.available),
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: Colors.white),
@@ -111,12 +114,13 @@ class _FinancePageState extends State<FinancePage> {
                         style: const TextStyle(color: Colors.white70, fontSize: 12),
                       ),
                     const SizedBox(height: 12),
-                    FilledButton.tonal(
-                      onPressed: s.available >= 10 ? () => _payout(s) : null,
-                      child: const Text('Pedir repasse via Pix'),
-                    ),
+                    if (!previewPayments)
+                      FilledButton.tonal(
+                        onPressed: s.available >= 10 ? () => _payout(s) : null,
+                        child: const Text('Pedir repasse via Pix'),
+                      ),
                     // Explica o botão desativado (antes não dizia o motivo).
-                    if (s.available < 10)
+                    if (!previewPayments && s.available < 10)
                       const Padding(
                         padding: EdgeInsets.only(top: 8),
                         child: Text(

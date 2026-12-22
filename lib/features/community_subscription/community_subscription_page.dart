@@ -127,10 +127,19 @@ class CommunitySubscriptionPage extends StatelessWidget {
                     ),
                   const SizedBox(height: 24),
                   PrimaryButton(
-                    label: 'Confirmar inscrição',
+                    label: previewPayments ? 'Simular inscrição' : 'Confirmar inscrição',
                     onPressed: cubit.intent == null
                         ? null
                         : () async {
+                            if (previewPayments) {
+                              final plan = state.plans!.plans.firstWhere((p) => p.id == state.planId);
+                              return showPaymentPreview(
+                                context,
+                                plan.name,
+                                plan.price,
+                                'Nenhuma assinatura será ativada ou renovada.',
+                              );
+                            }
                             final user = await showCheckout(context, cubit.intent!);
                             if (user != null) await cubit.paid(user);
                           },
