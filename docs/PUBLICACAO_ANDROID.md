@@ -1,5 +1,16 @@
 # Publicação no Android (Google Play)
 
+## Bloqueio de envio da versão 1.0.0 (2)
+
+O Play Console recusou o AAB assinado localmente. A assinatura válida no arquivo não garante que a chave seja a cadastrada no Google Play.
+
+| Certificado de upload | SHA-1 |
+| --- | --- |
+| Exigido pelo Google | `4F:24:BD:69:84:8D:A4:97:3F:93:76:DE:B1:57:CB:E5:22:97:40:B4` |
+| Local | `DB:97:FE:A9:50:D9:A6:65:12:F0:B9:83:83:70:FC:91:1E:5C:39:C2` |
+
+Antes de reenviar, usar a chave original ou aguardar a aprovação da redefinição da chave de upload. Conferir o AAB com `keytool -J-Duser.language=en -printcert -jarfile build/app/outputs/bundle/release/app-release.aab`. Nunca enviar o arquivo JKS ou suas senhas ao console.
+
 ## O que já está pronto no projeto
 
 | Item | Onde | Situação |
@@ -8,14 +19,14 @@
 | Nome exibido | "Save Easy" (`AndroidManifest.xml`) | ✅ |
 | Ícone (normal e adaptativo) | `assets/icon/` → gerado com `fvm dart run flutter_launcher_icons` | ✅ |
 | Versão | `pubspec.yaml` → `version: 1.0.0+1` (nome+código) | ✅ |
-| Assinatura de release | chave de upload em `~/.saveeasy-keys/saveeasy-upload.jks`, senhas em `android/key.properties` (fora do git) | ✅ |
+| Assinatura de release | chave de upload em `~/.saveeasy-keys/saveeasy-upload.jks`, senhas em `android/key.properties` (fora do git) | ⚠️ divergente |
 | R8 (minificação e encolher recursos) | `isMinifyEnabled`/`isShrinkResources` + `proguard-rules.pro` | ✅ |
 | Permissões | Internet, estado da rede, câmera, ID de publicidade (AdMob) | ✅ |
 | AdMob | ID do app no manifesto; banner "Barra inferior" | ✅ |
 | Deep link | `app.saveeasy://login-callback` | ✅ |
 | Política de privacidade (URL pública) | https://vihangel.github.io/saveasy/privacidade.html | ✅ (falta o e-mail de contato) |
 | Exclusão de conta (URL pública) | https://vihangel.github.io/saveasy/excluir-conta.html | ✅ (falta o e-mail de contato) |
-| App Bundle assinado | `build/app/outputs/bundle/release/app-release.aab` | ✅ |
+| App Bundle assinado | `build/app/outputs/bundle/release/app-release.aab` | ⚠️ recusado |
 
 ### Gerar uma nova versão
 1. Subir a versão em `pubspec.yaml` (ex.: `1.0.1+2`; o número depois do `+` sempre aumenta).

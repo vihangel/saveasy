@@ -7,6 +7,15 @@ Legenda: ✅ no Supabase · 🟡 ainda no mock local · ⏳ pendente
 
 ---
 
+## Lojas · 1.0.0 (2) · publicação pendente
+
+- **Google Play** — ficha pt-BR pronta para revisão, com ícone, destaque e três capturas. Categoria Social salva. Painel com 10 de 11 tarefas. Falta o e-mail público de suporte, também necessário nas páginas de privacidade e exclusão.
+- **Teste fechado Alpha** — nome e notas salvos em rascunho. Biblioteca vazia. O Google recusou o AAB porque o certificado da chave de upload local difere do cadastrado. Localizar a chave original ou concluir a redefinição antes de reenviar. Confirmar o código 2 no console. O teste ainda precisa de pelo menos 12 participantes inscritos por 14 dias para solicitar produção.
+- **App Store Connect** — cadastro iOS criado e textos da versão salvos. O Xcode confirmou o envio da IPA. Confirmar processamento, selecionar a build, anexar as capturas de iPhone e iPad e concluir suporte, contato e acesso para revisão, privacidade, classificação, direitos e disponibilidade. Verificar avisos de imagem de abertura e símbolos de depuração dos SDKs de anúncios.
+- **Validação antes da produção** — capturas feitas com dados de demonstração no Flutter. Validar login, exclusão, denúncias e checkout em aparelhos reais. Verificar que a simulação de pagamento está desabilitada no servidor de produção e que contas de demonstração públicas não dão acesso a dados reais.
+
+---
+
 ## Migration 12 · regras da avaliação no banco (19/11/2026) — ⏳ rodar no Supabase
 
 Arquivo: `supabase/migrations/20261119000012_ihc_regras.sql`. **Não apaga nem
